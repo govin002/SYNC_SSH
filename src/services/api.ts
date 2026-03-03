@@ -1,0 +1,26 @@
+const noopAsync = async (..._args: any[]): Promise<any> => {}
+
+export const api = window.api || {
+  loadConnections: async () => [] as any[],
+  saveConnections: noopAsync,
+  loadSettings: async () => ({ pin: 1111, autoLock: false, autoLockTimeout: 5, theme: 'dark' }),
+  saveSettings: noopAsync,
+  hasPin: async () => false,
+  verifyPin: async () => false,
+  setPin: 1111,
+  removePin: noopAsync,
+  sshConnect: noopAsync,
+  sshShell: noopAsync,
+  sshWrite: noopAsync,
+  sshDisconnect: noopAsync,
+  sshResize: noopAsync,
+  sshExecute: noopAsync,
+  onSshData: () => () => {},
+  onSshClosed: () => () => {},
+  exportCsv: async () => ({ success: false }),
+  importCsv: async () => ({ success: false }),
+  openFile: async () => null,
+  minimize: noopAsync,
+  maximize: noopAsync,
+  close: noopAsync,
+}
